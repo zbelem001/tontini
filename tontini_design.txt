@@ -1,0 +1,271 @@
+Je veux que tu crées une application mobile React Native complète et fonctionnelle 
+pour TONTINI, une app de gestion de tontine africaine.
+
+## 🎯 OBJECTIFS DE DESIGN
+
+L'interface doit être :
+- **SOBRE** : Pas de surcharge visuelle, espaces blancs généreux
+- **SIMPLE** : Navigation intuitive, maximum 3 taps pour toute action
+- **BELLE** : Design moderne 2024-2025, typographie élégante
+- **PROFESSIONNELLE** : Inspire confiance pour la gestion d'argent
+- **AFRICAINE** : Touches culturelles subtiles sans tomber dans les clichés
+- **ACCESSIBLE** : Lisible pour tous âges, optimisée pour doigts et pouces
+- **FLUIDE** : Animations douces, transitions naturelles
+- **CONTEXTUELLE** : Informations prioritaires selon l'écran
+
+## 🎨 DIRECTION ARTISTIQUE
+
+### Palette de Couleurs
+- **Couleur primaire** : Bleu profond confiance (#1E40AF ou #2563EB) 
+  → Pour actions principales, headers
+- **Couleur secondaire** : Or/Ambre chaleureux (#F59E0B ou #D97706)
+  → Pour accents, succès, montants d'argent
+- **Couleur tertiaire** : Vert émeraude (#10B981)
+  → Pour statuts positifs, validations
+- **Couleur d'alerte** : Rouge corail doux (#EF4444)
+  → Pour retards, alertes
+- **Neutrals** : Gris moderne
+  - Texte principal : #1F2937
+  - Texte secondaire : #6B7280
+  - Backgrounds : #F9FAFB, #FFFFFF
+  - Bordures : #E5E7EB
+
+### Typographie
+- **Titres** : Inter/SF Pro Display Bold (28-32px)
+- **Sous-titres** : Inter/SF Pro Text Semibold (18-20px)
+- **Corps** : Inter/SF Pro Text Regular (14-16px)
+- **Montants** : Tabular numbers, Semibold (pour alignement)
+- **Petits textes** : 12-13px Medium
+
+### Iconographie
+- Utilise lucide-react exclusivement
+- Icons 20-24px pour navigation
+- Icons 16-18px pour inline content
+- Style outline pour cohérence
+- Couleurs matching le contexte
+
+### Espacement & Layout
+- **Padding écrans** : 20px (sides), 16px (vertical)
+- **Margin entre sections** : 24px
+- **Margin entre éléments** : 12-16px
+- **Border radius cards** : 16px (doux et moderne)
+- **Border radius buttons** : 12px
+- **Hauteur boutons** : 48-52px (facile à taper)
+
+## 📱 STRUCTURE DE L'APPLICATION
+
+### Navigation Principale (Bottom Tabs)
+1. **Accueil** (Home icon) - Dashboard principal
+2. **Tontines** (Users icon) - Liste des tontines
+3. **Paiements** (DollarSign icon) - Historique paiements
+4. **Profil** (User icon) - Paramètres utilisateur
+
+### Écrans Prioritaires à Créer
+
+#### 1. ÉCRAN D'ACCUEIL (Dashboard)
+**Composants** :
+- Header avec avatar + notification bell (badge si nouveau)
+- Carte hero : Prochaine échéance (grande, visuellement importante)
+  → Date, montant, nom de la tontine, countdown
+- Section "Mes Tontines" (2-3 cards scrollables horizontalement)
+  → Mini aperçu : nom, montant collecté/total, statut
+- Section "Activité Récente" (4-5 dernières actions)
+  → Icon + description + timestamp
+- Bouton flottant "+" en bas à droite (créer tontine)
+
+**Design** :
+- Background dégradé subtil bleu très clair en haut
+- Cards avec ombre légère (shadow-sm)
+- Statuts visuels : badges colorés (À jour/En retard)
+
+#### 2. LISTE DES TONTINES
+**Composants** :
+- Search bar en haut (filtre rapide)
+- Filtres : Toutes / Actives / Terminées (chips)
+- Liste verticale de cards tontines
+  → Nom + montant
+  → Progression visuelle (barre)
+  → X/Y participants à jour
+  → Prochain bénéficiaire ou "Vous gagnez dans X jours"
+- Empty state beau si aucune tontine
+
+**Interactions** :
+- Tap sur card → Détails tontine
+- Swipe left → Actions rapides (payer, voir détails)
+
+#### 3. DÉTAILS D'UNE TONTINE
+**Sections** :
+- Header avec nom + settings icon (si admin)
+- Statistiques clés en cards 2x2 :
+  → Total collecté
+  → Prochaine échéance
+  → Participants à jour
+  → Votre statut
+- Onglets : Vue d'ensemble / Participants / Paiements / Historique
+- **Vue Participants** :
+  → Liste avec avatar + nom + statut visuel
+  → Filtre : Tous / À jour / En retard
+- **Vue Paiements** :
+  → Timeline verticale avec dates
+  → Montants avec badges de validation
+- Bouton principal : "Effectuer un paiement" (fixe en bas)
+
+#### 4. EFFECTUER UN PAIEMENT
+**Flow** :
+- Sélection montant (pré-rempli, éditable)
+- Méthode : Mobile Money / Manuel (switch)
+- Upload justificatif (si manuel)
+- Note optionnelle
+- Bouton "Confirmer le paiement" (loading state)
+- Success screen avec confetti animation subtile
+
+#### 5. NOTIFICATIONS CENTER
+- Liste groupée par date (Aujourd'hui / Hier / Cette semaine)
+- Types d'alertes avec icons et couleurs dédiés :
+  → Rappel paiement (calendar, bleu)
+  → Retard (alert-circle, rouge)
+  → Tirage (trophy, or)
+  → Validation (check-circle, vert)
+- Tap → Navigation vers l'écran concerné
+- Swipe → Marquer comme lu / Supprimer
+
+#### 6. PROFIL UTILISATEUR
+**Sections** :
+- Header : Grande photo + nom + téléphone
+- Score de réputation (grand badge circulaire avec %)
+- Stats personnelles : Tontines participées, Total cotisé, Taux ponctualité
+- Menu settings :
+  → Informations personnelles
+  → Notifications
+  → Sécurité (2FA)
+  → Langue
+  → À propos
+  → Déconnexion (rouge, en bas)
+
+## 🎭 COMPOSANTS RÉUTILISABLES À CRÉER
+
+### 1. Card Component
+- Shadow subtile, border radius 16px
+- Padding 16px
+- Variantes : default, highlighted, danger
+
+### 2. Button Component
+- Variantes : primary, secondary, outline, danger
+- States : default, pressed, disabled, loading
+- Avec icon optionnel (left ou right)
+
+### 3. StatusBadge Component
+- Pill shape, petit, avec dot coloré
+- Variantes : success, warning, danger, neutral
+
+### 4. Avatar Component
+- Circulaire, fallback avec initiales
+- Tailles : xs, sm, md, lg, xl
+- Badge online optionnel
+
+### 5. AmountDisplay Component
+- Formatage automatique (séparateurs milliers)
+- Devise (FCFA) stylisée
+- Tailles variables
+- Couleur contextuelle
+
+### 6. ProgressBar Component
+- Avec pourcentage
+- Couleurs dynamiques selon progression
+- Animation smooth
+
+### 7. EmptyState Component
+- Illustration SVG simple
+- Titre + description
+- Call-to-action button
+
+### 8. Header Component
+- Avec back button conditionnel
+- Title centré ou left-aligned
+- Actions right (icon buttons)
+
+## ⚡ ANIMATIONS & MICRO-INTERACTIONS
+
+- Transitions de navigation : slide from right (250ms)
+- Boutons : scale(0.97) au press
+- Cards : subtle lift on press (shadow augmente)
+- Skeleton loading pour données
+- Pull-to-refresh natif
+- Success animations : checkmark animé + haptic feedback
+- Erreurs : shake subtil + vibration
+
+## 📐 RÈGLES DE COMPOSITION
+
+1. **Hiérarchie visuelle claire** :
+   - Les montants d'argent sont toujours proéminents
+   - Les statuts importants (retard) sont immédiatement visibles
+   - Les actions principales sont accessibles en 1 tap
+
+2. **Cohérence** :
+   - Même espacement partout
+   - Même style de cards
+   - Même traitement des listes
+
+3. **Affordances** :
+   - Les boutons ressemblent à des boutons
+   - Les éléments cliquables sont évidents
+   - Les zones de tap font minimum 44x44px
+
+4. **Feedback** :
+   - Toute action déclenche un feedback visuel
+   - Loading states pour les opérations async
+   - Messages de succès/erreur clairs
+
+5. **Contextualisation** :
+   - Afficher uniquement les infos pertinentes
+   - Prioriser selon le rôle (admin vs membre)
+   - Adapter le contenu selon l'état (vide, partiel, complet)
+
+## 💾 DONNÉES DE DÉMONSTRATION
+
+Inclus des données réalistes :
+- 2-3 tontines avec états différents
+- 5-8 participants par tontine avec vrais noms africains
+- Historique de paiements sur 3 mois
+- Mix de statuts (à jour, retard, validé)
+- Montants en FCFA (50 000 - 500 000)
+
+## 🚫 CE QU'IL FAUT ÉVITER
+
+- Pas de couleurs criardes ou néon
+- Pas de dégradés agressifs
+- Pas d'ombres trop prononcées (drop-shadow max 4px)
+- Pas de bordures épaisses (max 1-2px)
+- Pas de police fantaisiste
+- Pas d'animations tape-à-l'œil
+- Pas de modals à répétition (préférer bottom sheets)
+- Pas d'icônes 3D ou illustrations complexes
+- Pas de texte trop petit (<12px)
+
+## ✅ CHECKLIST QUALITÉ
+
+Assure-toi que :
+- [ ] Chaque écran a un titre clair
+- [ ] Les boutons principaux sont accessibles facilement
+- [ ] Les montants sont formatés avec espaces (50 000 FCFA)
+- [ ] Les dates sont en français (12 décembre 2024)
+- [ ] Les statuts ont des couleurs cohérentes
+- [ ] Les loading states sont présents
+- [ ] Les empty states sont gérés
+- [ ] La navigation back fonctionne partout
+- [ ] Les zones de tap sont suffisamment grandes
+- [ ] Le contraste texte/fond est bon (WCAG AA minimum)
+
+## 🎯 LIVRABLES ATTENDUS
+
+Crée une application React Native complète avec :
+
+1. **Structure de navigation** (Bottom tabs + Stack)
+2. **6 écrans principaux fonctionnels** minimum
+3. **Composants réutilisables** bien organisés
+4. **Données de démonstration** réalistes
+5. **Interactions fluides** avec feedback
+6. **Design system cohérent** (couleurs, typo, espacement)
+7. **Code propre** et commenté en français
+
+L'app doit être immédiatement utilisable, belle et donner envie de gérer sa tontine !
